@@ -10,7 +10,7 @@ size = Vector2(1280, 80)
 size = Vector2(260, 32)
 
 [node name="Chamber01Movement" type="Node2D"]
-metadata/hint = "Climb the three platforms. The green gateway is your way out."
+metadata/hint = "A and D move. Press Space to jump up to the gateway."
 
 [node name="Background" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
@@ -68,3 +68,9 @@ position = Vector2(1160, 310)
 [node name="KillZone" parent="." instance=ExtResource("2_kill")]
 position = Vector2(640, 760)
 scale = Vector2(6, 1)
+
+[node name="TutorialNote" type="Label" parent="."]
+offset_left = 110
+offset_top = 280
+mouse_filter = 2
+text = "A and D move. Press Space to jump up to the gateway."

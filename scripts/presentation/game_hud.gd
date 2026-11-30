@@ -26,7 +26,7 @@ func _ready() -> void:
 	add_child(chrome)
 	chamber_menu = MenuButton.new()
 	chamber_menu.flat = false
-	chamber_menu.text = "Chambers  /  20"
+	chamber_menu.text = "Chambers  /  %d" % main.LEVEL_SCENES.size()
 	chamber_menu.position = Vector2(714, 28)
 	chamber_menu.size = Vector2(176, 58)
 	chamber_menu.theme = notebook_theme
@@ -136,7 +136,7 @@ func _refresh_modal() -> void:
 		return
 	var final_chamber: bool = main.current_level_index == main.LEVEL_SCENES.size() - 1
 	modal_title.text = "A moment to breathe." if paused else ("Every echo made it home." if final_chamber else "A little closer.")
-	modal_body.text = "Your echoes can wait.\nPress Escape when you're ready." if paused else ("Twenty chambers. Many selves. One escape.\nThank you for finding the way." if final_chamber else "Another page, another possibility.\nThe next chamber is waiting.")
+	modal_body.text = "Your echoes can wait.\nPress Escape when you're ready." if paused else ("You cleared every chamber.\nThank you for finding the way." if final_chamber else "Another page, another possibility.\nThe next chamber is waiting.")
 	action.text = "Keep going  /  Esc" if paused else ("PLAY AGAIN  /  Enter" if final_chamber else "Next chamber  /  Enter")
 
 

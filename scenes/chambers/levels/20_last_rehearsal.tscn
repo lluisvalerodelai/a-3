@@ -1,13 +1,9 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene format=3 uid="uid://dm8yeyxv3ntr8"]
 
 [ext_resource type="PackedScene" path="res://scenes/combat/shot_pushable_crate.tscn" id="crate"]
-
-[ext_resource type="Script" path="res://scripts/interactables/door.gd" id="door"]
-
+[ext_resource type="Script" uid="uid://dsegayk72m3r5" path="res://scripts/interactables/door.gd" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/world/chamber_exit.tscn" id="exit"]
-
-[ext_resource type="Script" path="res://scripts/combat/fragile_target.gd" id="fragile"]
-
+[ext_resource type="Script" uid="uid://b4cd2s7hf6m4" path="res://scripts/combat/fragile_target.gd" id="fragile"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/pressure_plate.tscn" id="plate"]
 
 [sub_resource type="RectangleShape2D" id="FloorShape"]
@@ -58,321 +54,306 @@ size = Vector2(32, 240)
 [sub_resource type="RectangleShape2D" id="GateFShape"]
 size = Vector2(24, 240)
 
-[node name="Chamber20" type="Node2D"]
+[node name="Chamber20" type="Node2D" unique_id=844276879]
 metadata/hint = "Every job ends. Every object can have another."
 
-[node name="PlayerSpawn" type="Marker2D" parent="."]
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=270531018]
 position = Vector2(100, 624)
 
-[node name="EchoSpawn" type="Marker2D" parent="."]
+[node name="EchoSpawn" type="Marker2D" parent="." unique_id=1095308834]
 position = Vector2(100, 624)
 
-[node name="Floor" type="StaticBody2D" parent="."]
-position = Vector2(640.0, 680.0)
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1442844532]
+position = Vector2(640, 680)
 
-[node name="Visual" type="Polygon2D" parent="Floor"]
-polygon = PackedVector2Array(-640.0, -40.0, 640.0, -40.0, 640.0, 40.0, -640.0, 40.0)
+[node name="Visual" type="Polygon2D" parent="Floor" unique_id=1299627229]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-640, -40, 640, -40, 640, 40, -640, 40)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1911275826]
 shape = SubResource("FloorShape")
 
-[node name="LeftWall" type="StaticBody2D" parent="."]
-position = Vector2(10.0, 400.0)
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=282228505]
+position = Vector2(10, 400)
 
-[node name="Visual" type="Polygon2D" parent="LeftWall"]
-polygon = PackedVector2Array(-10.0, -240.0, 10.0, -240.0, 10.0, 240.0, -10.0, 240.0)
+[node name="Visual" type="Polygon2D" parent="LeftWall" unique_id=669430068]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-10, -240, 10, -240, 10, 240, -10, 240)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=730198335]
 shape = SubResource("LeftWallShape")
 
-[node name="RightWall" type="StaticBody2D" parent="."]
-position = Vector2(1270.0, 400.0)
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1998462361]
+position = Vector2(1270, 400)
 
-[node name="Visual" type="Polygon2D" parent="RightWall"]
-polygon = PackedVector2Array(-10.0, -240.0, 10.0, -240.0, 10.0, 240.0, -10.0, 240.0)
+[node name="Visual" type="Polygon2D" parent="RightWall" unique_id=541430361]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-10, -240, 10, -240, 10, 240, -10, 240)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=774255216]
 shape = SubResource("RightWallShape")
 
-[node name="Ceiling" type="StaticBody2D" parent="."]
-position = Vector2(640.0, 170.0)
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=694616492]
+position = Vector2(640, 170)
 
-[node name="Visual" type="Polygon2D" parent="Ceiling"]
-polygon = PackedVector2Array(-620.0, -10.0, 620.0, -10.0, 620.0, 10.0, -620.0, 10.0)
+[node name="Visual" type="Polygon2D" parent="Ceiling" unique_id=1510892684]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-620, -10, 620, -10, 620, 10, -620, 10)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=429579404]
 shape = SubResource("CeilingShape")
 
-[node name="Crate" parent="." instance=ExtResource("crate")]
+[node name="Crate" parent="." unique_id=1649223146 instance=ExtResource("crate")]
 position = Vector2(420, 618)
 
-[node name="Support" type="StaticBody2D" parent="."]
+[node name="Support" type="StaticBody2D" parent="." unique_id=1812575860]
 position = Vector2(540, 490)
 script = ExtResource("fragile")
 
-[node name="Frame" type="Polygon2D" parent="Support"]
-polygon = PackedVector2Array(-35.0, -10.0, 35.0, -10.0, 35.0, 10.0, -35.0, 10.0)
+[node name="Frame" type="Polygon2D" parent="Support" unique_id=1636570241]
 color = Color(0.95, 0.3, 0.5, 1)
+polygon = PackedVector2Array(-35, -10, 35, -10, 35, 10, -35, 10)
 
-[node name="Core" type="Polygon2D" parent="Support"]
-polygon = PackedVector2Array(-31.0, -2.0, 31.0, -2.0, 31.0, 2.0, -31.0, 2.0)
+[node name="Core" type="Polygon2D" parent="Support" unique_id=2064712954]
 color = Color(1, 0.75, 0.85, 1)
+polygon = PackedVector2Array(-31, -2, 31, -2, 31, 2, -31, 2)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Support"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Support" unique_id=1648587993]
 shape = SubResource("SupportShape")
 
-[node name="PerchStop" type="StaticBody2D" parent="."]
-position = Vector2(585.0, 424.0)
+[node name="PerchStop" type="StaticBody2D" parent="." unique_id=1915458928]
+position = Vector2(585, 424)
 
-[node name="Visual" type="Polygon2D" parent="PerchStop"]
-polygon = PackedVector2Array(-10.0, -54.0, 10.0, -54.0, 10.0, 54.0, -10.0, 54.0)
+[node name="Visual" type="Polygon2D" parent="PerchStop" unique_id=546263206]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-10, -54, 10, -54, 10, 54, -10, 54)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PerchStop"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PerchStop" unique_id=1738024237]
 shape = SubResource("PerchStopShape")
 
-[node name="DividerTop" type="StaticBody2D" parent="."]
-position = Vector2(610.0, 343.0)
+[node name="DividerTop" type="StaticBody2D" parent="." unique_id=1590364503]
+position = Vector2(610, 343)
 
-[node name="Visual" type="Polygon2D" parent="DividerTop"]
-polygon = PackedVector2Array(-10.0, -163.0, 10.0, -163.0, 10.0, 163.0, -10.0, 163.0)
+[node name="Visual" type="Polygon2D" parent="DividerTop" unique_id=1222915053]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-10, -163, 10, -163, 10, 163, -10, 163)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DividerTop"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DividerTop" unique_id=1308158530]
 shape = SubResource("DividerTopShape")
 
-[node name="DividerBottom" type="StaticBody2D" parent="."]
-position = Vector2(610.0, 536.0)
+[node name="DividerBottom" type="StaticBody2D" parent="." unique_id=2041708632]
+position = Vector2(610, 536)
 
-[node name="Visual" type="Polygon2D" parent="DividerBottom"]
-polygon = PackedVector2Array(-10.0, -4.0, 10.0, -4.0, 10.0, 4.0, -10.0, 4.0)
+[node name="Visual" type="Polygon2D" parent="DividerBottom" unique_id=571606006]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-10, -4, 10, -4, 10, 4, -10, 4)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DividerBottom"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DividerBottom" unique_id=626394786]
 shape = SubResource("DividerBottomShape")
 
-[node name="Shutter" type="StaticBody2D" parent="."]
-position = Vector2(610.0, 519.0)
+[node name="Shutter" type="StaticBody2D" parent="." unique_id=1326463545]
+position = Vector2(610, 519)
 script = ExtResource("door")
 
-[node name="DoorVisual" type="Polygon2D" parent="Shutter"]
-polygon = PackedVector2Array(-10.0, -13.0, 10.0, -13.0, 10.0, 13.0, -10.0, 13.0)
+[node name="DoorVisual" type="Polygon2D" parent="Shutter" unique_id=430153675]
 color = Color(1, 0.36, 0.45, 1)
+polygon = PackedVector2Array(-10, -13, 10, -13, 10, 13, -10, 13)
 
-[node name="Core" type="Polygon2D" parent="Shutter"]
-polygon = PackedVector2Array(-4.0, -7.0, 4.0, -7.0, 4.0, 7.0, -4.0, 7.0)
+[node name="Core" type="Polygon2D" parent="Shutter" unique_id=1472777499]
 color = Color(1, 0.82, 0.88, 0.75)
+polygon = PackedVector2Array(-4, -7, 4, -7, 4, 7, -4, 7)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Shutter"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shutter" unique_id=1896581241]
 shape = SubResource("ShutterShape")
 
-[node name="ShutterLabel" type="Label" parent="."]
-offset_left = 602
-offset_top = 484
-text = "Q"
+[node name="ShutterLabel" type="Label" parent="." unique_id=1971307328]
+offset_left = 602.0
+offset_top = 484.0
 theme_override_colors/font_color = Color(1, 0.62, 0.65, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
+text = "Q"
 
-[node name="PlateQ" parent="." instance=ExtResource("plate")]
+[node name="PlateQ" parent="." unique_id=1534290737 instance=ExtResource("plate")]
 position = Vector2(180, 632)
 
-[node name="LabelQ" type="Label" parent="."]
-offset_left = 140
-offset_top = 576
-text = "Q"
+[node name="LabelQ" type="Label" parent="." unique_id=942306744]
+offset_left = 140.0
+offset_top = 576.0
 theme_override_colors/font_color = Color(1, 0.72, 0.35, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
+text = "Q"
 
-[node name="PlateA" parent="." instance=ExtResource("plate")]
+[node name="PlateA" parent="." unique_id=747528955 instance=ExtResource("plate")]
 position = Vector2(760, 632)
 
-[node name="LabelA" type="Label" parent="."]
-offset_left = 720
-offset_top = 576
-text = "A"
+[node name="LabelA" type="Label" parent="." unique_id=688844401]
+offset_left = 720.0
+offset_top = 576.0
 theme_override_colors/font_color = Color(1, 0.72, 0.35, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
+text = "A"
 
-[node name="PlateB" parent="." instance=ExtResource("plate")]
+[node name="PlateB" parent="." unique_id=464227216 instance=ExtResource("plate")]
 position = Vector2(540, 632)
 
-[node name="LabelB" type="Label" parent="."]
-offset_left = 500
-offset_top = 576
-text = "B"
+[node name="LabelB" type="Label" parent="." unique_id=1715679243]
+offset_left = 500.0
+offset_top = 576.0
 theme_override_colors/font_color = Color(1, 0.72, 0.35, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
+text = "B"
 
-[node name="ExitStep" type="StaticBody2D" parent="."]
-position = Vector2(685.0, 580.0)
+[node name="ExitStep" type="StaticBody2D" parent="." unique_id=1547812544]
+position = Vector2(685, 580)
 
-[node name="Visual" type="Polygon2D" parent="ExitStep"]
-polygon = PackedVector2Array(-35.0, -10.0, 35.0, -10.0, 35.0, 10.0, -35.0, 10.0)
+[node name="Visual" type="Polygon2D" parent="ExitStep" unique_id=1225978613]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-35, -10, 35, -10, 35, 10, -35, 10)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitStep"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitStep" unique_id=246875324]
 shape = SubResource("ExitStepShape")
 
-[node name="UpperStep" type="StaticBody2D" parent="."]
-position = Vector2(785.0, 450.0)
+[node name="UpperStep" type="StaticBody2D" parent="." unique_id=1057238362]
+position = Vector2(785, 450)
 
-[node name="Visual" type="Polygon2D" parent="UpperStep"]
-polygon = PackedVector2Array(-35.0, -10.0, 35.0, -10.0, 35.0, 10.0, -35.0, 10.0)
+[node name="Visual" type="Polygon2D" parent="UpperStep" unique_id=1767126136]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-35, -10, 35, -10, 35, 10, -35, 10)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperStep"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperStep" unique_id=692838544]
 shape = SubResource("UpperStepShape")
 
-[node name="GunRoof" type="StaticBody2D" parent="."]
-position = Vector2(1040.0, 430.0)
+[node name="GunRoof" type="StaticBody2D" parent="." unique_id=1769908384]
+position = Vector2(1040, 430)
 
-[node name="Visual" type="Polygon2D" parent="GunRoof"]
-polygon = PackedVector2Array(-220.0, -10.0, 220.0, -10.0, 220.0, 10.0, -220.0, 10.0)
+[node name="Visual" type="Polygon2D" parent="GunRoof" unique_id=1667251989]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-220, -10, 220, -10, 220, 10, -220, 10)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GunRoof"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GunRoof" unique_id=1482372354]
 shape = SubResource("GunRoofShape")
 
-[node name="GunEnd" type="StaticBody2D" parent="."]
-position = Vector2(1030.0, 540.0)
+[node name="GunEnd" type="StaticBody2D" parent="." unique_id=1905247662]
+position = Vector2(1030, 540)
 
-[node name="Visual" type="Polygon2D" parent="GunEnd"]
-polygon = PackedVector2Array(-10.0, -100.0, 10.0, -100.0, 10.0, 100.0, -10.0, 100.0)
+[node name="Visual" type="Polygon2D" parent="GunEnd" unique_id=2107552514]
 color = Color(0.11, 0.19, 0.26, 1)
+polygon = PackedVector2Array(-10, -100, 10, -100, 10, 100, -10, 100)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GunEnd"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GunEnd" unique_id=2095892371]
 shape = SubResource("GunEndShape")
 
-[node name="GateA" type="StaticBody2D" parent="."]
-position = Vector2(890.0, 540.0)
+[node name="GateA" type="StaticBody2D" parent="." unique_id=1316526661]
+position = Vector2(890, 540)
 script = ExtResource("door")
 
-[node name="DoorVisual" type="Polygon2D" parent="GateA"]
-polygon = PackedVector2Array(-10.0, -100.0, 10.0, -100.0, 10.0, 100.0, -10.0, 100.0)
+[node name="DoorVisual" type="Polygon2D" parent="GateA" unique_id=627632431]
 color = Color(1, 0.36, 0.45, 1)
+polygon = PackedVector2Array(-10, -100, 10, -100, 10, 100, -10, 100)
 
-[node name="Core" type="Polygon2D" parent="GateA"]
-polygon = PackedVector2Array(-4.0, -94.0, 4.0, -94.0, 4.0, 94.0, -4.0, 94.0)
+[node name="Core" type="Polygon2D" parent="GateA" unique_id=1282878762]
 color = Color(1, 0.82, 0.88, 0.75)
+polygon = PackedVector2Array(-4, -94, 4, -94, 4, 94, -4, 94)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GateA"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GateA" unique_id=92772514]
 shape = SubResource("GateAShape")
 
-[node name="GateALabel" type="Label" parent="."]
-offset_left = 882
-offset_top = 418
-text = "A"
+[node name="GateALabel" type="Label" parent="." unique_id=114002092]
+offset_left = 882.0
+offset_top = 418.0
 theme_override_colors/font_color = Color(1, 0.62, 0.65, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
+text = "A"
 
-[node name="GateB" type="StaticBody2D" parent="."]
-position = Vector2(1036.0, 300.0)
+[node name="GateB" type="StaticBody2D" parent="." unique_id=2108273714]
+position = Vector2(1036, 300)
 script = ExtResource("door")
 
-[node name="DoorVisual" type="Polygon2D" parent="GateB"]
-polygon = PackedVector2Array(-16.0, -120.0, 16.0, -120.0, 16.0, 120.0, -16.0, 120.0)
+[node name="DoorVisual" type="Polygon2D" parent="GateB" unique_id=20546941]
 color = Color(1, 0.36, 0.45, 1)
+polygon = PackedVector2Array(-16, -120, 16, -120, 16, 120, -16, 120)
 
-[node name="Core" type="Polygon2D" parent="GateB"]
-polygon = PackedVector2Array(-4.0, -114.0, 4.0, -114.0, 4.0, 114.0, -4.0, 114.0)
+[node name="Core" type="Polygon2D" parent="GateB" unique_id=1570430831]
 color = Color(1, 0.82, 0.88, 0.75)
+polygon = PackedVector2Array(-4, -114, 4, -114, 4, 114, -4, 114)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GateB"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GateB" unique_id=1974943775]
 shape = SubResource("GateBShape")
 
-[node name="GateBLabel" type="Label" parent="."]
-offset_left = 1022
-offset_top = 184
-text = "B"
+[node name="GateBLabel" type="Label" parent="." unique_id=1436876123]
+offset_left = 1022.0
+offset_top = 184.0
 theme_override_colors/font_color = Color(1, 0.62, 0.65, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
+text = "B"
 
-[node name="PlateF" parent="." instance=ExtResource("plate")]
+[node name="PlateF" parent="." unique_id=1503700043 instance=ExtResource("plate")]
 position = Vector2(1100, 412)
 
-[node name="LabelF" type="Label" parent="."]
-offset_left = 1060
-offset_top = 356
-text = "F"
+[node name="LabelF" type="Label" parent="." unique_id=413059921]
+offset_left = 1060.0
+offset_top = 356.0
 theme_override_colors/font_color = Color(1, 0.72, 0.35, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
+text = "F"
 
-[node name="GateF" type="StaticBody2D" parent="."]
-position = Vector2(1212.0, 300.0)
+[node name="GateF" type="StaticBody2D" parent="." unique_id=129340204]
+position = Vector2(1212, 300)
 script = ExtResource("door")
 
-[node name="DoorVisual" type="Polygon2D" parent="GateF"]
-polygon = PackedVector2Array(-12.0, -120.0, 12.0, -120.0, 12.0, 120.0, -12.0, 120.0)
+[node name="DoorVisual" type="Polygon2D" parent="GateF" unique_id=773135050]
 color = Color(1, 0.36, 0.45, 1)
+polygon = PackedVector2Array(-12, -120, 12, -120, 12, 120, -12, 120)
 
-[node name="Core" type="Polygon2D" parent="GateF"]
-polygon = PackedVector2Array(-4.0, -114.0, 4.0, -114.0, 4.0, 114.0, -4.0, 114.0)
+[node name="Core" type="Polygon2D" parent="GateF" unique_id=356225238]
 color = Color(1, 0.82, 0.88, 0.75)
+polygon = PackedVector2Array(-4, -114, 4, -114, 4, 114, -4, 114)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GateF"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GateF" unique_id=72951408]
 shape = SubResource("GateFShape")
 
-[node name="GateFLabel" type="Label" parent="."]
-offset_left = 1202
-offset_top = 184
-text = "F"
+[node name="GateFLabel" type="Label" parent="." unique_id=987296104]
+offset_left = 1202.0
+offset_top = 184.0
 theme_override_colors/font_color = Color(1, 0.62, 0.65, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
+text = "F"
 
-[node name="Exit" parent="." instance=ExtResource("exit")]
+[node name="Exit" parent="." unique_id=1706974354 instance=ExtResource("exit")]
 position = Vector2(1245, 372)
 
-[node name="FiringMark" type="Marker2D" parent="."]
+[node name="FiringMark" type="Marker2D" parent="." unique_id=284319908]
 position = Vector2(940, 624)
 
-[node name="PerchNote" type="Label" parent="."]
-offset_left = 420
-offset_top = 408
+[node name="PerchNote" type="Label" parent="." unique_id=564513864]
+offset_left = 420.0
+offset_top = 408.0
+theme_override_colors/font_color = Color(0.55, 0.72, 0.8, 1)
+theme_override_font_sizes/font_size = 13
 text = "WAIT ABOVE THE SHOT"
+
+[node name="CrateNote" type="Label" parent="." unique_id=772413970]
+offset_left = 270.0
+offset_top = 576.0
 theme_override_colors/font_color = Color(0.55, 0.72, 0.8, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
-
-[node name="CrateNote" type="Label" parent="."]
-offset_left = 270
-offset_top = 576
 text = "ONE CRATE, THREE JOBS"
+
+[node name="GunNote" type="Label" parent="." unique_id=741616259]
+offset_left = 920.0
+offset_top = 568.0
 theme_override_colors/font_color = Color(0.55, 0.72, 0.8, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
-
-[node name="GunNote" type="Label" parent="."]
-offset_left = 920
-offset_top = 568
 text = "ONE SHOT"
+
+[node name="CatchNote" type="Label" parent="." unique_id=2109911818]
+offset_left = 460.0
+offset_top = 550.0
 theme_override_colors/font_color = Color(0.55, 0.72, 0.8, 1)
 theme_override_font_sizes/font_size = 13
-mouse_filter = 2
-
-[node name="CatchNote" type="Label" parent="."]
-offset_left = 460
-offset_top = 550
 text = "WAIT FOR THE CLIMBER"
-theme_override_colors/font_color = Color(0.55, 0.72, 0.8, 1)
-theme_override_font_sizes/font_size = 13
-mouse_filter = 2
-
-[connection signal="active_changed" from="PlateA" to="GateA" method="set_open"]
 
 [connection signal="active_changed" from="PlateQ" to="Shutter" method="set_open"]
-
+[connection signal="active_changed" from="PlateA" to="GateA" method="set_open"]
 [connection signal="active_changed" from="PlateB" to="GateB" method="set_open"]
-
 [connection signal="active_changed" from="PlateF" to="GateF" method="set_open"]

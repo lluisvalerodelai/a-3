@@ -12,7 +12,7 @@ size = Vector2(1280, 80)
 size = Vector2(44, 260)
 
 [node name="ShootingTargetsChamber" type="Node2D"]
-metadata/hint = "Aim with the mouse. Left-click to break targets and push crates."
+metadata/hint = "Aim with the mouse and left-click to break the targets blocking your path."
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(100, 590)
@@ -52,3 +52,9 @@ position = Vector2(870, 350)
 
 [node name="Exit" parent="." instance=ExtResource("2_exit")]
 position = Vector2(1150, 590)
+
+[node name="TutorialNote" type="Label" parent="."]
+offset_left = 110
+offset_top = 280
+mouse_filter = 2
+text = "Aim with the mouse and left-click to break the targets blocking your path."

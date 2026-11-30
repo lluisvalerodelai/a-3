@@ -16,7 +16,7 @@ size = Vector2(360, 32)
 size = Vector2(20, 44)
 
 [node name="Chamber04CarryThrow" type="Node2D"]
-metadata/hint = "Use E to pick up a crate. Aim with the mouse and right-click to throw."
+metadata/hint = "Press E to pick up the crate. Aim up and right, then jump and right-click to throw it onto the plate."
 
 [node name="Background" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
@@ -75,5 +75,11 @@ shape = SubResource("StopShape")
 [node name="Visual" type="Polygon2D" parent="CrateStop"]
 polygon = PackedVector2Array(-10, -22, 10, -22, 10, 22, -10, 22)
 color = Color(0.2, 0.3, 0.48, 1)
+
+[node name="TutorialNote" type="Label" parent="."]
+offset_left = 110
+offset_top = 280
+mouse_filter = 2
+text = "Press E to pick up the crate. Aim up and right, then jump and right-click to throw it onto the plate."
 
 [connection signal="active_changed" from="Mechanics/ThrowPlate" to="Mechanics/Door" method="set_open"]

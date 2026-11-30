@@ -17,7 +17,7 @@ func _initialize() -> void:
 	_check(main.memory_bank.slot_has_recording(0), "committing stores the current recording")
 	_check(_count_echoes(main.runtime) == 1, "committed recording spawns one echo")
 
-	_check(main.LEVEL_SCENES.size() == 20, "campaign includes ten teaching chambers and ten new puzzles")
+	_check(main.LEVEL_SCENES.size() == 10, "campaign includes four teaching chambers and six puzzles")
 	for expected_level in range(1, main.LEVEL_SCENES.size()):
 		main._advance_chamber()
 		await process_frame

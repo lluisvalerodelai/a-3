@@ -16,6 +16,11 @@ func _run() -> void:
 		await process_frame
 		await process_frame
 		_check(not main.status_label.is_visible_in_tree(), "chamber %d keeps the status text hidden" % [level + 1])
+		if level < 4:
+			var note := main.runtime.get_node_or_null("TutorialNote") as Label
+			_check(note != null and note.is_visible_in_tree(), "teaching chamber shows its instructions")
+			if note:
+				_check(note.position.x + _text_width(note, note.text) < 1280, "instructions fit on screen")
 		for child in main.hud.get_children():
 			if child is Label and child.position.y < 160:
 				_check(not child.is_visible_in_tree(), "no header text remains")
@@ -39,7 +44,7 @@ func _run() -> void:
 	_check(main.hud.modal.get_global_rect().end.y < 664, "pause card fits above controls")
 	main.hud._activate()
 	_check(not main.status_label.is_visible_in_tree(), "resuming does not restore header text")
-	main.start_chamber(19)
+	main.start_chamber(main.LEVEL_SCENES.size() - 1)
 	await process_frame
 	main._on_exit_reached(main.player)
 	await process_frame

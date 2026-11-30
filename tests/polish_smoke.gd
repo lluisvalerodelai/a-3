@@ -31,7 +31,7 @@ func _run() -> void:
 	await process_frame
 	_check(main.current_level_index == 1 and not main.cleared, "continue starts the next chamber")
 	_check(not main.hud.modal.visible, "continuing dismisses completion screen")
-	_check(main.hud.chamber_menu.get_popup().item_count == 20, "all chambers can be selected directly")
+	_check(main.hud.chamber_menu.get_popup().item_count == 10, "all chambers can be selected directly")
 	main.hud.chamber_menu.get_popup().about_to_popup.emit()
 	_check(paused, "opening the chamber picker pauses recordings")
 	var elapsed_before: float = main.hud.elapsed
@@ -39,9 +39,9 @@ func _run() -> void:
 	_check(main.hud.elapsed == elapsed_before, "the timer pauses with the chamber picker")
 	main.hud.chamber_menu.get_popup().popup_hide.emit()
 	_check(not paused, "closing the picker resumes the current attempt")
-	main.hud.chamber_menu.get_popup().id_pressed.emit(10)
+	main.hud.chamber_menu.get_popup().id_pressed.emit(4)
 	await process_frame
-	_check(main.current_level_index == 10 and not paused, "chamber picker starts the selected puzzle")
+	_check(main.current_level_index == 4 and not paused, "chamber picker starts the selected puzzle")
 	main.current_level_index = main.LEVEL_SCENES.size() - 1
 	main._reset_runtime()
 	main._on_exit_reached(main.player)

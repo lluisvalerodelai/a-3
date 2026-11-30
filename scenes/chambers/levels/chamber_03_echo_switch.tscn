@@ -9,7 +9,7 @@
 size = Vector2(1280, 80)
 
 [node name="Chamber03EchoSwitch" type="Node2D"]
-metadata/hint = "Stand on the plate, press C, then leave the holding to your echo."
+metadata/hint = "Stand on the plate to open the door. Press C to save an echo that holds it open."
 
 [node name="Background" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
@@ -45,5 +45,11 @@ position = Vector2(1130, 580)
 [node name="KillZone" parent="." instance=ExtResource("2_kill")]
 position = Vector2(640, 760)
 scale = Vector2(6, 1)
+
+[node name="TutorialNote" type="Label" parent="."]
+offset_left = 110
+offset_top = 280
+mouse_filter = 2
+text = "Stand on the plate to open the door. Press C to save an echo that holds it open."
 
 [connection signal="active_changed" from="Mechanics/EchoPlate" to="Mechanics/EchoDoor" method="set_open"]

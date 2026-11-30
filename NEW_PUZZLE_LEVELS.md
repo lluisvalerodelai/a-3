@@ -1,8 +1,8 @@
 # Echo Escape: Ten New Puzzle Chambers
 
-Implemented chamber guide, 15 November 2026.
+Original chamber guide, 15 November 2026. For the current campaign, see [the playing guide](PLAYING.md). The names below match the puzzles in the current lineup.
 
-These chambers are implemented as campaign chambers 11 to 20, after the ten teaching chambers. Choose CHAMBERS in the game header to try any of them directly. The maps below remain schematic; the editable Godot scenes contain the finished collision geometry. Each new chamber has passed an input-driven solution test twice from a reset, using real recording, commitment, and playback. This verifies a working solution, not difficulty balance or a unique minimum echo count.
+These puzzles originally followed ten teaching chambers as chambers 11 to 20. The numbering below refers to that original campaign. The maps below remain schematic; the editable Godot scenes contain the finished collision geometry. Each new chamber has passed an input-driven solution test twice from a reset, using real recording, commitment, and playback. This verifies a working solution, not difficulty balance or a unique minimum echo count.
 
 ## What this game is about
 
@@ -456,9 +456,7 @@ K initially provides a boost for reaching the perch. A lies in the supply bay an
 
 **Hint:** “Every job ends. Every object can have another.”
 
-## Starting points and implementation adjustments
-
-For an introduction to the new set, start with **11**, **12**, and **19** in the chamber picker. Together they explore spatial reinterpretation, reuse of a shared object, and editing the team itself. **13** introduces delayed firing. **20** combines the interactions after they have been learned separately.
+## Original numbering and implementation adjustments
 
 The intended emotional progression is curiosity in 11, confidence in 12, anticipation in 13, irreversible commitment in 14, social choreography in 15, reversal in 16, trust in 17, restraint in 18, subtraction in 19, and authorship in 20. These are design intentions. The automated solutions do not measure how human players experience the difficulty.
 
@@ -474,13 +472,13 @@ The original teaching chambers also received repairs: a clearable shooting barri
 
 ## Validation record
 
-All twenty chambers have scripted solutions driven through ordinary movement, jump, pickup, release, throw, and shooting inputs. The tests create recordings through the real memory system and then replay them from a reset. They do not teleport actors, open gates directly, or inject a solved world state in order to clear a chamber.
+All twenty chambers in the original campaign had scripted solutions driven through ordinary movement, jump, pickup, release, throw, and shooting inputs. The tests create recordings through the real memory system and then replay them from a reset. They do not teleport actors, open gates directly, or inject a solved world state in order to clear a chamber.
 
 Each new chamber is replayed twice with its committed recordings. The checks require the live player to reach the exit, every committed echo to remain alive, and the new chamber's echoes to finish their inputs before completion. They include pauses in the final arrangement to expose unstable crate placements and unsafe resting positions.
 
 Additional checks cover memory behavior, spawn separation, chamber loading and progression, the pause and chamber picker controls, projectile impacts, crate support removal, turret cleanup, and both outcomes of the dangerous shutter arrangement.
 
-Run the complete suite from this directory:
+Run the suite for the current ten-chamber campaign from this directory:
 
 ```sh
 python3 tests/run_all.py

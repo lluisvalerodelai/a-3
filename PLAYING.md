@@ -1,6 +1,6 @@
 # Echo Escape
 
-The campaign has 20 chambers. The ten new puzzles are chambers 11 to 20.
+The campaign has ten chambers. The first four teach the controls and echo mechanics. The last six are full puzzles.
 
 Restart any game session that was already running before these changes. Use **Chambers** in the top right to start a particular puzzle. Choosing a chamber clears the current recordings; opening the picker pauses the game and timer.
 
@@ -21,11 +21,20 @@ Restart any game session that was already running before these changes. Use **Ch
 
 After committing all three slots, the live player can still act without making a fourth recording. Finished echoes stay physical. Replacing a slot leaves the old recording active until the replacement is committed; clear the slot first when that old body would interfere.
 
-## New chambers
+## Campaign order
 
-Select chambers 11 to 20 from the chamber picker. Levels are identified by number.
+1. Movement and jumping
+2. Pressure plates and echo recording
+3. Carrying and throwing crates
+4. Aiming and shooting
+5. Same Walk, Different Floor
+6. Repossession
+7. A Shot into Tomorrow
+8. The Door That Must Close
+9. Delete the Ladder
+10. The Last Rehearsal
 
-The level guide contains maps, recording sequences, and solutions. Difficulty ratings describe design intent rather than human playtest results.
+The [level guide](NEW_PUZZLE_LEVELS.md) has maps and solutions. Look up the puzzles by name.
 
 ## Verification
 
@@ -35,6 +44,6 @@ Run the checks from this directory:
 python3 tests/run_all.py
 ```
 
-The suite includes complete input-driven solutions for all 20 chambers. Each new chamber replays its solution twice from reset and checks that its echoes survive and finish their recordings.
+The suite includes complete input-driven solutions for all ten campaign chambers. Each of the six puzzles replays its solution twice from reset and checks that its echoes survive and finish their recordings.
 
 The chamber scenes remain normal, editable Godot assets. The checks use the existing controller, interactions, memory bank, and chamber runner.

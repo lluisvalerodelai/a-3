@@ -93,22 +93,9 @@ Actions and hazards are unlimited rather than governed by ammunition, object dur
 | Throw | Right mouse button |
 | Restart current attempt | R |
 
-## Prototype level structure
+## Campaign structure
 
-Build a compact teaching set rather than the complete campaign:
-
-1. Movement, jumping, and exit.
-2. Pressure plate and door.
-3. Record and replay one echo.
-4. Carrying and throwing an object.
-5. Using echoes as physical platforms or simultaneous switch holders.
-6. Moving hazard or moving enemy.
-7. Shooting and breakable or remote targets.
-8. Turret enemy and safe recorded timing.
-9. Re-recording one early slot while retaining later recordings.
-10. A final combined chamber using multiple core systems.
-
-These are teaching targets, not final level layouts. Individual chambers may use more or fewer slots as needed.
+The campaign opens with four teaching chambers covering movement, pressure plates and echo recording, crate handling, and shooting. Six puzzles follow, culminating in The Last Rehearsal. See [the playing guide](PLAYING.md) for the order.
 
 ## Visual direction
 
@@ -156,10 +143,10 @@ The prototype is ready for playtesting when a player can:
 
 ## Implemented campaign expansion
 
-The campaign now contains twenty chambers. The original ten remain the teaching set; chambers 11 to 20 implement the designs in NEW_PUZZLE_LEVELS.md. The CHAMBERS control in the header can start any chamber and clears the previous chamber's recordings. Opening the picker pauses simulation and the elapsed timer.
+The campaign contains ten chambers. The six full puzzles come from the original late-game set documented in NEW_PUZZLE_LEVELS.md. The CHAMBERS control in the header can start any chamber and clears the previous chamber's recordings. Opening the picker pauses simulation and the elapsed timer.
 
 The new set covers redirecting a recording through a hatch, reclaiming a crate, a delayed shot, dismantling a used staircase, sharing a narrow passage, useful turret fire, a future pickup, closing a protective shutter, replacing a temporary helper, and a combined finale.
 
 Projectiles collide with physical bodies and ignore sensor areas. Friendly fire remains enabled. Crates remain awake so they react when supporting geometry disappears. Turret shots reset and freeze with their chamber. Existing teaching layouts have been adjusted where collision testing exposed blocked routes or gate bypasses.
 
-The input-driven solution checks exercise all twenty chambers. Each new puzzle repeats its final solution from reset with the same saved inputs. This establishes working solutions without establishing unique solutions or human difficulty ratings.
+The input-driven solution checks exercise all ten campaign chambers. Each of the six puzzles repeats its final solution from reset with the same saved inputs. This establishes working solutions without establishing unique solutions or human difficulty ratings.

@@ -15,7 +15,20 @@ func _run() -> void:
 	root.add_child(main)
 	await process_frame
 	var requested := OS.get_cmdline_user_args()
-	var levels := range(1, 21)
+	var solutions: Array[Callable] = [
+		_solve_movement,
+		_solve_echo_switch,
+		_solve_carry_throw,
+		_solve_shooting_targets,
+		_solve_different_floor,
+		_solve_repossession,
+		_solve_shot_into_tomorrow,
+		_solve_door_must_close,
+		_solve_delete_the_ladder,
+		_solve_last_rehearsal,
+	]
+	assert(solutions.size() == main.LEVEL_SCENES.size(), "every campaign chamber has a solution")
+	var levels := range(1, solutions.size() + 1)
 	if not requested.is_empty():
 		levels = [int(requested[0])]
 	for level in levels:
@@ -23,13 +36,13 @@ func _run() -> void:
 		main.start_chamber(level - 1)
 		await _prepare_player()
 		print("SOLVING ", level, " ", main.get_chamber_title(level - 1))
-		await call("_solve_%d" % level)
+		await solutions[level - 1].call()
 		_check(main.cleared, "live player reaches the exit")
 		_check(not main.committed_echo_died, "all committed echoes survive")
-		if level >= 11:
+		if level >= 5:
 			for actor in main.runtime.get_children():
 				if actor is EchoActor:
-					_check(actor.is_finished(), "new chamber echoes finish their recordings before the clear")
+					_check(actor.is_finished(), "puzzle echoes finish their recordings before the clear")
 		print("SOLVED ", level, " in ", frame_number, " simulated input frames")
 	main.queue_free()
 	await process_frame
@@ -140,7 +153,51 @@ func _check(condition: bool, message: String) -> void:
 		quit(1)
 
 
-func _solve_11() -> void:
+func _solve_movement() -> void:
+	await _walk_to(220)
+	await _jump_to(340)
+	_height(538)
+	await _walk_to(510)
+	await _jump_to(680)
+	_height(448)
+	await _walk_to(890)
+	await _jump_to(1040)
+	_height(358)
+	await _walk_to(1160)
+
+
+func _solve_echo_switch() -> void:
+	await _walk_to(300)
+	await _commit()
+	await _wait(90)
+	await _walk_to(230)
+	await _jump_to(410)
+	await _walk_to(1130)
+
+
+func _solve_carry_throw() -> void:
+	await _walk_to(230)
+	await _interact()
+	await _walk_to(360)
+	aim = Vector2(0.7, -0.714).normalized()
+	await _frame(0, true, false, false, true)
+	await _wait(240)
+	_check(main.runtime.get_node("Mechanics/ThrowPlate").is_active(), "thrown crate settles on the raised plate")
+	await _walk_to(1160)
+
+
+func _solve_shooting_targets() -> void:
+	await _walk_to(560)
+	aim = (Vector2(620, 600) - main.player.position).normalized()
+	await _frame(0, false, false, true)
+	await _wait_broken("LowTarget")
+	aim = Vector2.RIGHT
+	await _frame(0, false, false, true)
+	await _wait_broken("Barrier")
+	await _walk_to(1150)
+
+
+func _solve_different_floor() -> void:
 	await _walk_to(190)
 	await _jump_to(300)
 	_height(524)
@@ -162,156 +219,7 @@ func _solve_11() -> void:
 		await _walk_to(1190)
 
 
-func _solve_1() -> void:
-	await _walk_to(220)
-	await _jump_to(340)
-	_height(538)
-	await _walk_to(510)
-	await _jump_to(680)
-	_height(448)
-	await _walk_to(890)
-	await _jump_to(1040)
-	_height(358)
-	await _walk_to(1160)
-
-
-func _solve_2() -> void:
-	await _walk_to(1130)
-
-
-func _solve_3() -> void:
-	await _walk_to(300)
-	await _commit()
-	await _wait(90)
-	await _walk_to(230)
-	await _jump_to(410)
-	await _walk_to(1130)
-
-
-func _solve_4() -> void:
-	await _walk_to(230)
-	await _interact()
-	await _walk_to(360)
-	aim = Vector2(0.7, -0.714).normalized()
-	await _frame(0, true, false, false, true)
-	await _wait(240)
-	_check(main.runtime.get_node("Mechanics/ThrowPlate").is_active(), "thrown crate settles on the raised plate")
-	await _walk_to(1160)
-
-
-func _solve_5() -> void:
-	await _walk_to(280)
-	await _commit()
-	await _begin(2)
-	await _wait(90)
-	await _walk_to(210)
-	await _jump_to(400)
-	await _jump_to(520)
-	_height(508)
-	await _commit()
-	await _wait(300)
-	await _walk_to(210)
-	await _jump_to(400)
-	await _walk_to(1160)
-
-
-func _solve_6() -> void:
-	aim = (main.runtime.get_node("MovingEnemy").position - main.player.position).normalized()
-	await _frame(0, false, false, true)
-	await _wait_broken("MovingEnemy")
-	await _walk_to(500)
-	await _jump_to(700)
-	_height(490)
-	await _walk_to(880)
-	await _jump_to(1080)
-	await _walk_to(1150)
-
-
-func _solve_7() -> void:
-	await _walk_to(560)
-	aim = (Vector2(620, 600) - main.player.position).normalized()
-	await _frame(0, false, false, true)
-	await _wait_broken("LowTarget")
-	aim = Vector2.RIGHT
-	await _frame(0, false, false, true)
-	await _wait_broken("Barrier")
-	await _walk_to(1150)
-
-
-func _solve_8() -> void:
-	await _walk_to(330)
-	await _jump_to(390)
-	_height(504)
-	await _walk_to(480)
-	await _wait(60)
-	await _walk_to(650)
-	await _jump_to(720)
-	_height(504)
-	aim = (main.runtime.get_node("Turret").position - main.player.position).normalized()
-	await _frame(0, false, false, true)
-	await _wait_broken("Turret")
-	await _jump_to(850)
-	_height(454)
-	await _jump_to(1040)
-	await _walk_to(1120)
-
-
-func _solve_9() -> void:
-	await _walk_to(340)
-	await _commit()
-	await _begin(2)
-	await _wait(120)
-	await _walk_to(260)
-	await _jump_to(450)
-	await _walk_to(550)
-	await _jump_to(620)
-	_height(514)
-	await _jump_to(760)
-	_height(480)
-	await _walk_to(820)
-	await _commit()
-	await _wait(500)
-	await _walk_to(260)
-	await _jump_to(450)
-	await _walk_to(550)
-	await _jump_to(620)
-	await _jump_to(760)
-	await _jump_to(940)
-	await _jump_to(1120)
-	await _walk_to(1150)
-
-
-func _solve_10() -> void:
-	await _walk_to(270)
-	await _commit()
-	await _wait(90)
-	await _walk_to(200)
-	await _jump_to(370)
-	await _walk_to(450)
-	await _interact()
-	_check(is_instance_valid(main.player._held_body), "live player picks up the combined chamber crate")
-	aim = (main.runtime.get_node("MovingEnemy").position - main.player.position).normalized()
-	await _frame(0, false, false, true)
-	await _wait_broken("MovingEnemy")
-	aim = Vector2.RIGHT
-	await _walk_to(722)
-	await _interact()
-	await _walk_to(380)
-	await _jump_to(460)
-	await _jump_to(650)
-	_height(495)
-	await _walk_to(750)
-	aim = (main.runtime.get_node("Turret").position - main.player.position).normalized()
-	await _frame(0, false, false, true)
-	await _wait_broken("Turret")
-	await _walk_to(740)
-	await _jump_to(830)
-	_height(424)
-	await _jump_to(1020)
-	await _walk_to(1170)
-
-
-func _solve_12() -> void:
+func _solve_repossession() -> void:
 	await _walk_to(160)
 	await _interact()
 	_check(is_instance_valid(main.player._held_body), "recording picks up its crate")
@@ -340,33 +248,7 @@ func _solve_12() -> void:
 		await _walk_to(1220)
 
 
-func _solve_14() -> void:
-	await _walk_to(130)
-	await _jump_to(220)
-	_height(534)
-	await _jump_to(370)
-	_height(484)
-	await _jump_to(500)
-	_height(440)
-	await _jump_to(650)
-	_height(324)
-	await _walk_to(800)
-	await _commit()
-	for replay in 2:
-		if replay:
-			await _retry()
-		await _wait_plate("A")
-		await _walk_to(360)
-		aim = (Vector2(500, 510) - main.player.position).normalized()
-		await _frame(0, false, false, true)
-		await _wait_plate("B")
-		await _wait(180)
-		await _walk_to(420)
-		await _jump_to(600)
-		await _walk_to(1200)
-
-
-func _solve_13() -> void:
+func _solve_shot_into_tomorrow() -> void:
 	await _walk_to(300)
 	await _wait(90)
 	_height(624)
@@ -391,96 +273,7 @@ func _solve_13() -> void:
 		await _walk_to(1190)
 
 
-func _solve_15() -> void:
-	await _walk_to(1130)
-	await _wait(600)
-	await _walk_to(700)
-	await _jump_to(630)
-	_height(424)
-	await _wait(180)
-	await _walk_to(330)
-	await _commit()
-	await _begin(2)
-	await _wait_plate("A")
-	await _walk_to(158)
-	aim = Vector2.LEFT
-	await _interact()
-	_check(is_instance_valid(main.player._held_body), "courier picks up the stored crate")
-	aim = Vector2.RIGHT
-	await _walk_to(400)
-	while frame_number < 780:
-		await _frame()
-	await _walk_to(912)
-	await _interact()
-	await _jump_to(1040)
-	await _wait_plate("B")
-	await _commit()
-	for replay in 2:
-		if replay:
-			await _retry()
-		await _walk_to(1200)
-		await _wait(90)
-		_height(624)
-		await _wait_plate("C", 1800)
-		await _wait_plate("B")
-		await _wait(180)
-		await _walk_to(700)
-
-
-func _solve_17() -> void:
-	await _walk_to(320)
-	await _jump_to(450)
-	_height(304)
-	await _jump_to(720)
-	_height(404)
-	await _walk_to(780)
-	while frame_number < 600:
-		await _frame()
-	aim = Vector2.RIGHT
-	await _interact()
-	_check(not is_instance_valid(main.player._held_body), "receiver records an empty pickup")
-	await _walk_to(850)
-	await _jump_to(950)
-	await _walk_to(1002)
-	await _interact()
-	await _walk_to(1070)
-	await _jump_to(1170)
-	_height(284)
-	await _commit()
-	await _begin(2)
-	await _walk_to(450)
-	await _wait(90)
-	_height(624)
-	await _walk_to(462)
-	await _interact()
-	_check(is_instance_valid(main.player._held_body), "sender collects the parcel")
-	await _walk_to(520)
-	aim = Vector2(0.45, -0.893).normalized()
-	await _frame(0, true, false, false, true)
-	await _wait(90)
-	await _walk_to(520)
-	await _wait_plate("C", 1200)
-	await _wait_plate("B")
-	await _commit()
-	for replay in 2:
-		if replay:
-			await _retry()
-		await _wait_plate("B", 1800)
-		await _walk_to(320)
-		await _jump_to(450)
-		await _jump_to(720)
-		await _walk_to(850)
-		await _jump_to(950)
-		await _walk_to(970)
-		await _jump_to(1100)
-		await _walk_to(1240)
-		await _wait(90)
-		_height(624)
-		await _wait(180)
-		await _walk_to(820)
-
-
-func _solve_18() -> void:
+func _solve_door_must_close() -> void:
 	await _walk_to(240)
 	await _wait(240)
 	await _walk_to(310)
@@ -506,7 +299,57 @@ func _solve_18() -> void:
 		await _walk_to(1220)
 
 
-func _solve_20() -> void:
+func _solve_delete_the_ladder() -> void:
+	await _walk_to(150)
+	await _jump_to(310)
+	await _walk_to(500)
+	await _commit()
+	await _begin(2)
+	await _wait(300)
+	await _walk_to(150)
+	await _jump_to(310)
+	await _walk_to(400)
+	await _jump_to(500)
+	_height(592)
+	await _wait(30)
+	await _jump_to(650)
+	_height(464)
+	await _walk_to(800)
+	await _commit()
+	main.selected_slot = 0
+	main._clear_selected_slot()
+	await _prepare_player()
+	await _begin(3)
+	await _walk_to(170)
+	await _interact()
+	await _walk_to(462)
+	await _interact()
+	await _walk_to(300)
+	await _wait_plate("B")
+	await _commit()
+	await _begin(1)
+	await _wait_plate("B")
+	await _walk_to(240)
+	await _jump_to(400)
+	await _walk_to(430)
+	await _jump_to(600)
+	await _walk_to(800)
+	await _commit()
+	for replay in 2:
+		if replay:
+			await _retry()
+		await _wait_plate("C", 1800)
+		await _wait(180)
+		await _walk_to(240)
+		await _jump_to(400)
+		await _walk_to(430)
+		await _jump_to(600)
+		await _walk_to(730)
+		await _jump_to(910)
+		await _walk_to(1220)
+
+
+func _solve_last_rehearsal() -> void:
 	await _walk_to(340)
 	await _jump_to(420)
 	_height(580)
@@ -562,66 +405,3 @@ func _solve_20() -> void:
 		await _wait(180)
 		await _jump_to(1170)
 		await _walk_to(1240)
-
-
-func _solve_16() -> void:
-	await _walk_to(240)
-	await _commit()
-	for replay in 2:
-		if replay:
-			await _retry()
-		await _wait_plate("B", 1800)
-		await _wait(300)
-		await _walk_to(180)
-		await _jump_to(340)
-		await _walk_to(1210)
-
-
-func _solve_19() -> void:
-	await _walk_to(150)
-	await _jump_to(310)
-	await _walk_to(500)
-	await _commit()
-	await _begin(2)
-	await _wait(300)
-	await _walk_to(150)
-	await _jump_to(310)
-	await _walk_to(400)
-	await _jump_to(500)
-	_height(592)
-	await _wait(30)
-	await _jump_to(650)
-	_height(464)
-	await _walk_to(800)
-	await _commit()
-	main.selected_slot = 0
-	main._clear_selected_slot()
-	await _prepare_player()
-	await _begin(3)
-	await _walk_to(170)
-	await _interact()
-	await _walk_to(462)
-	await _interact()
-	await _walk_to(300)
-	await _wait_plate("B")
-	await _commit()
-	await _begin(1)
-	await _wait_plate("B")
-	await _walk_to(240)
-	await _jump_to(400)
-	await _walk_to(430)
-	await _jump_to(600)
-	await _walk_to(800)
-	await _commit()
-	for replay in 2:
-		if replay:
-			await _retry()
-		await _wait_plate("C", 1800)
-		await _wait(180)
-		await _walk_to(240)
-		await _jump_to(400)
-		await _walk_to(430)
-		await _jump_to(600)
-		await _walk_to(730)
-		await _jump_to(910)
-		await _walk_to(1220)
